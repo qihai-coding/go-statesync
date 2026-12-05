@@ -11,7 +11,21 @@
 
 An engine-independent core for rooms of up to 16 players, with a standalone server, headless reference client, a 2D movement and pickup example, and weak-network tests over real encrypted connections. Detailed technical documents are currently in Chinese.
 
-The current version is **v0.3.0 / wire protocol v3**. **v0.2.1** retains protocol v2. Upgrade clients and servers together; see [migration](MIGRATION.md).
+**[Download v0.3.0](https://github.com/qihai-coding/go-statesync/releases/tag/v0.3.0)** · [Run the two-client demo](#two-client-demo) · [See validation results](reports/release-v0.3.0/VALIDATION.md)
+
+With 16 clients, 256 dynamic entities, 32-byte sparse states, and fixed 30/15 Hz tick/snapshot rates, total application bytes fell by **55.70%–56.09%** across four five-minute weak-network comparisons (150/300 ms RTT, seeds 7/701).
+
+v0.3.0 uses wire protocol v3. v0.2.1 retains protocol v2. Upgrade clients and servers together using the [migration guide](MIGRATION.md).
+
+## Two-client demo
+
+After cloning, run this from Bash with Go 1.26 or newer:
+
+```sh
+bash scripts/demo.sh
+```
+
+The script starts one room and two clients on loopback and shows server ticks and acknowledged inputs. Client A picks up an item, disconnects, and resumes with the same player ID and pickup count. The script shuts down its processes and removes the temporary certificate. Follow the [quick start](#quick-start) to watch the full output in separate terminals.
 
 ## Features
 
